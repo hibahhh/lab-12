@@ -1,3 +1,6 @@
 {
-  "placeholderImages": []
+  "userAvatar": {
+    "url": "https://picsum.photos/seed/user-avatar/100/100",
+    "hint": "person face"
+  }
 }

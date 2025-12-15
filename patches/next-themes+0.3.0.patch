@@ -1,0 +1,289 @@
+diff --git a/node_modules/next-themes/dist/index.js b/node_modules/next-themes/dist/index.js
+index 994a569..07d722d 100644
+--- a/node_modules/next-themes/dist/index.js
++++ b/node_modules/next-themes/dist/index.js
+@@ -1,5 +1,5 @@
+ 'use strict'
+-var __create = Object.create
+-var __defProp = Object.defineProperty
+-var __getOwnPropDesc = Object.getOwnPropertyDescriptor
+-var __getOwnPropNames = Object.getOwnPropertyNames
+-var __getProtoOf = Object.getPrototypeOf
+-var __hasOwnProp = Object.prototype.hasOwnProperty
++var __create = Object.create;
++var __defProp = Object.defineProperty;
++var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
++var __getOwnPropNames = Object.getOwnPropertyNames;
++var __getProtoOf = Object.getPrototypeOf;
++var __hasOwnProp = Object.prototype.hasOwnProperty;
+ var __export = (target, all) => {
+   for (var name in all)
+     __defProp(target, name, { get: all[name], enumerable: true });
+@@ -10,7 +10,7 @@
+   }
+ };
+ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+-  // If the importer is in node compatibility mode or this is not an ESM
++  // If the importer is in node compatibility mode or this is not an ESM
+   // file that has been converted to a CommonJS file using a Babel-
+   // compatible transform (i.e. "__esModule" has not been set), then set
+   // "default" to the CommonJS "module.exports" for node compatibility.
+@@ -19,168 +19,168 @@
+     for (var key in mod)
+       if (key !== "default" && !__hasOwnProp.call(target, key))
+         __defProp(target, key, { get: () => mod[key], enumerable: !(desc = __getOwnPropDesc(mod, key)) || desc.enumerable });
+-  return target
+-})
+-var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod)
+-
+-// src/index.tsx
+-var src_exports = {}
+-__export(src_exports, {
+-  ThemeProvider: () => ThemeProvider,
+-  useTheme: () => useTheme
+-})
+-module.exports = __toCommonJS(src_exports)
+-var import_react = __toESM(require("react"))
+-var import_jsx_runtime = require("react/jsx-runtime")
+-var defaultContext = {
+-  systemTheme: "light",
+-  themes: [],
+-  setTheme: () => {
+-  },
+-  forcedTheme: void 0
+-}
+-var ThemeContext = (0, import_react.createContext)(defaultContext)
+-var useTheme = () => (0, import_react.useContext)(ThemeContext)
++  return target;
++});
++var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
++
++// src/index.tsx
++var src_exports = {};
++__export(src_exports, {
++  ThemeProvider: () => ThemeProvider,
++  useTheme: () => useTheme
++});
++module.exports = __toCommonJS(src_exports);
++var import_react = __toESM(require("react"));
++var import_jsx_runtime = require("react/jsx-runtime");
++var defaultContext = {
++  systemTheme: "light",
++  themes: [],
++  setTheme: () => {
++  },
++  forcedTheme: void 0
++};
++var ThemeContext = (0, import_react.createContext)(defaultContext);
++var useTheme = () => (0, import_react.useContext)(ThemeContext);
+ var ThemeProvider = (props) => {
+   const {
+     forcedTheme,
+     disableTransitionOnChange = false,
+     enableSystem = true,
+     enableColorScheme = true,
+-    storageKey = "theme",
++    storageKey = "theme"
+   } = props;
+-  const [theme, setThemeState] = (0, import_react.useState)(() => getTheme(storageKey, forcedTheme))
+-  const [resolvedTheme, setResolvedTheme] = (0, import_react.useState)(() => getTheme(storageKey))
+-  const attrs = !forcedTheme ? props.themes : []
+-  const applyTheme = (0, import_react.useCallback)((theme2) => {
++  const [theme, setThemeState] = (0, import_react.useState)(() => getTheme(storageKey, forcedTheme));
++  const [resolvedTheme, setResolvedTheme] = (0, import_react.useState)(() => getTheme(storageKey));
++  const attrs = !forcedTheme ? props.themes : [];
++  const applyTheme = (0, import_react.useCallback)((theme2) => {
+     let resolved = theme2;
+     if (!resolved)
+-      return
++      return;
+     if (theme2 === "system" && enableSystem) {
+-      resolved = getSystemTheme()
++      resolved = getSystemTheme();
+     }
+     const name = resolved;
+-    const d = document.documentElement
+-    if (disableTransitionOnChange) {
++    const d = document.documentElement;
++    const handleSetTheme = () => {
+       const css = document.createElement("style");
+       css.appendChild(
+         document.createTextNode(
+           `* { -webkit-transition: none !important; -moz-transition: none !important; -o-transition: none !important; -ms-transition: none !important; transition: none !important; }`
+         )
+       );
+-      d.getElementsByTagName("head")[0].appendChild(css)
+-    }
+-    const classNames = d.classList
+-    classNames.remove(...attrs)
+-    if (props.attribute === "class") {
+-      d.classList.add(name)
+-    } else {
+-      d.setAttribute(props.attribute || "data-theme", name)
+-    }
+-    if (enableColorScheme) {
+-      const fallback = colorSchemes.includes(name) ? name : null
+-      d.style.colorScheme = fallback
+-    }
+-    if (disableTransitionOnChange) {
+-      const _ = window.getComputedStyle(d).opacity
+-      d.getElementsByTagName("head")[0].removeChild(css)
+-    }
+-    setResolvedTheme(resolved)
+-  }, [])
+-  const setTheme = (0, import_react.useCallback)(
++      d.getElementsByTagName("head")[0].appendChild(css);
++      const classNames = d.classList;
++      classNames.remove(...attrs);
++      if (props.attribute === "class") {
++        d.classList.add(name);
++      } else {
++        d.setAttribute(props.attribute || "data-theme", name);
++      }
++      if (enableColorScheme) {
++        const fallback = colorSchemes.includes(name) ? name : null;
++        d.style.colorScheme = fallback;
++      }
++      requestAnimationFrame(() => {
++        d.getElementsByTagName("head")[0].removeChild(css);
++      });
++    };
++    if (disableTransitionOnChange) {
++      handleSetTheme();
++    } else {
++      handleSetTheme();
++    }
++    setResolvedTheme(resolved);
++  }, []);
++  const setTheme = (0, import_react.useCallback)(
+     (theme2) => {
+       setThemeState(theme2);
+       try {
+-        localStorage.setItem(storageKey, theme2)
++        localStorage.setItem(storageKey, theme2);
+       } catch (e) {
+       }
+     },
+-    [forcedTheme]
++    [forcedTheme, storageKey]
+   );
+-  const handleMediaQuery = (0, import_react.useCallback)(
+-    (e) => {
+-      const resolved = getSystemTheme(e)
+-      if (theme === "system")
+-        applyTheme("system")
+-      setSystemTheme(resolved)
+-    },
+-    [theme, applyTheme]
+-  )
+-  (0, import_react.useEffect)(() => {
+-    const media = window.matchMedia(MEDIA)
+-    media.addListener(handleMediaQuery)
+-    handleMediaQuery(media)
++  const [systemTheme, setSystemTheme] = (0, import_react.useState)(() => getSystemTheme(void 0, true));
++  (0, import_react.useEffect)(() => {
++    const media = window.matchMedia(MEDIA);
++    function onMediaChange() {
++      setSystemTheme(getSystemTheme(media));
++    }
++    onMediaChange();
++    media.addEventListener("change", onMediaChange);
++    return () => media.removeEventListener("change", onMediaChange);
++  }, []);
++  (0, import_react.useEffect)(() => {
++    const resolved = theme === "system" ? systemTheme : theme;
++    applyTheme(resolved);
++  }, [theme, systemTheme, applyTheme]);
++  (0, import_react.useEffect)(() => {
+     return () => media.removeListener(handleMediaQuery);
+   }, [handleMediaQuery]);
+-  (0, import_react.useEffect)(() => {
+-    applyTheme(theme)
+-  }, [theme, applyTheme])
+-  const [systemTheme, setSystemTheme] = (0, import_react.useState)("light")
+-  (0, import_react.useEffect)(() => {
+-    setSystemTheme(getSystemTheme())
+-  }, [])
+-  const providerValue = (0, import_react.useMemo)(
+-    () => ({
+-      theme,
+-      setTheme,
+-      forcedTheme,
+-      resolvedTheme,
+-      systemTheme: systemTheme,
+-      themes: props.themes || []
+-    }),
+-    [theme, setTheme, forcedTheme, resolvedTheme, systemTheme, props.themes]
+-  )
++  const providerValue = (0, import_react.useMemo)(() => {
++    const resolved = theme === "system" ? systemTheme : theme;
++    return {
++      theme,
++      setTheme,
++      forcedTheme,
++      resolvedTheme: resolved,
++      systemTheme,
++      themes: props.themes || []
++    };
++  }, [theme, setTheme, forcedTheme, systemTheme, props.themes]);
+   return (0, import_jsx_runtime.jsx)(ThemeContext.Provider, {
+     value: providerValue,
+     ...props,
+     children: props.children
+   });
+ };
+-var getTheme = (key, fallback) => {
+-  if (typeof window === "undefined")
+-    return void 0
+-  let theme
++var getTheme = (key, fallback, theme) => {
++  if (typeof window === "undefined") return void 0;
++  if (theme) {
++    return theme;
++  }
++  let theme2;
+   try {
+-    theme = localStorage.getItem(key) || void 0
++    theme2 = localStorage.getItem(key) || void 0;
+   } catch (e) {
+   }
+-  return theme || fallback
+-}
+-var colorSchemes = ["light", "dark"]
+-var MEDIA = "(prefers-color-scheme: dark)"
++  return theme2 || fallback;
++};
++var colorSchemes = ["light", "dark"];
++var MEDIA = "(prefers-color-scheme: dark)";
+ var getSystemTheme = (e, client) => {
+   if (client || !e) {
+-    if (typeof window === "undefined")
+-      return "light"
++    if (typeof window === "undefined") return "light";
+     e = window.matchMedia(MEDIA);
+   }
+-  const isDark = e.matches
+-  const systemTheme = isDark ? "dark" : "light"
+-  return systemTheme
+-}
++  const isDark = e.matches;
++  const systemTheme = isDark ? "dark" : "light";
++  return systemTheme;
++};
+ //# sourceMappingURL=index.js.map
+diff --git a/node_modules/next-themes/package.json b/node_modules/next-themes/package.json
+index 327f311..92eb295 100644
+--- a/node_modules/next-themes/package.json
++++ b/node_modules/next-themes/package.json
+@@ -29,7 +29,7 @@
+     "access": "public"
+   },
+   "peerDependencies": {
+-    "react": "^16.8 || ^17 || ^18",
+-    "react-dom": "^16.8 || ^17 || ^18"
++    "react": "^16.8 || ^17 || ^18 || ^19",
++    "react-dom": "^16.8 || ^17 || ^18 || ^19"
+   },
+   "dependencies": {},
+   "devDependencies": {
+\ No newline at end of file
